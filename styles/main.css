@@ -1044,6 +1044,35 @@ p {
     margin-right: 0.3rem;
 }
 
+/* "Copiar correo" bajo el enlace mailto, con el aviso a su izquierda */
+.contact-copy {
+    margin-top: -12px;
+}
+
+.copy-email-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.85rem;
+    cursor: pointer;
+    min-height: 32px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-email-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.copy-status {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
 @media (max-width: 768px) {
     .timeline {
         padding-left: 1.25rem;

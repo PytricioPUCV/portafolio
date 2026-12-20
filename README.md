@@ -22,7 +22,7 @@ src/i18n.mjs      Spanish and English texts
 tools/build.mjs   Generates dist/ (index.html, en/index.html) and copies the public files
 tools/serve.mjs   Local server that behaves like Vercel (404 status for unknown paths)
 styles/main.css   Styles and theme variables
-scripts/main.js   Theme, language link, mobile menu and canvas animation
+scripts/main.js   Theme, language link, mobile menu, copy-email button and canvas animation
 assets/           Images, CVs, certificates and Open Graph image
 vercel.json       Build command and output directory for Vercel
 ```

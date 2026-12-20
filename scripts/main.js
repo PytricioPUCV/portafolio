@@ -503,10 +503,33 @@ function initLangSwitch() {
     });
 }
 
+// "Copiar correo": copia con navigator.clipboard y lo anuncia en una región aria-live.
+// Sin JS (o sin portapapeles) el botón sigue oculto y queda el enlace mailto.
+function initCopyEmail() {
+    const button = document.querySelector('.copy-email-btn');
+    const status = document.querySelector('.copy-status');
+    if (!button || !status || !navigator.clipboard || !window.isSecureContext) return;
+    button.hidden = false;
+    let timer;
+    button.addEventListener('click', async () => {
+        let message;
+        try {
+            await navigator.clipboard.writeText(button.dataset.email);
+            message = button.dataset.copied;
+        } catch (e) {
+            message = button.dataset.failed;
+        }
+        clearTimeout(timer);
+        status.textContent = message;
+        timer = setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     initMobileCollapse();
     initTheme();
     initMobileMenu();
     initProjectCount();
     initLangSwitch();
+    initCopyEmail();
 });

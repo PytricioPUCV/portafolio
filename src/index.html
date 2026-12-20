@@ -597,6 +597,14 @@
                             <span><a href="mailto:patricio.elias.hernandez.vergara@gmail.com" class="contact-link-email">{{contact_email}}</a></span>
                             <i class="fas fa-envelope"></i>
                         </div>
+                        <div class="contact-method contact-copy">
+                            <!-- Sin JS el botón queda oculto (hidden) y solo se usa el enlace mailto -->
+                            <span class="copy-status" role="status" aria-live="polite"></span>
+                            <button type="button" class="copy-email-btn" data-email="patricio.elias.hernandez.vergara@gmail.com"
+                                data-copied="{{attr:copy_email_done}}" data-failed="{{attr:copy_email_failed}}" hidden>
+                                <i class="fas fa-copy" aria-hidden="true"></i> <span>{{copy_email}}</span>
+                            </button>
+                        </div>
                         <div class="contact-method">
                             <span><a href="https://github.com/PytricioPUCV" target="_blank"
                                     class="contact-link">GitHub</a></span>
@@ -619,8 +627,6 @@
                             aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                         <a href="https://www.linkedin.com/in/patricio-elias-hernandez" target="_blank" rel="noopener"
                             class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                        <a href="https://www.instagram.com/patricio.e.hernandez/" target="_blank" rel="noopener"
-                            class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                     </div>
                     <div class="footer-text">
                         <p><span>{{footer_dev}}</span> <a href="https://github.com/PytricioPUCV" target="_blank"
