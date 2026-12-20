@@ -756,6 +756,11 @@ p {
     }
     .contact-text, .contact-methods {
         min-width: unset;
+        /* El correo largo no tiene dónde cortarse y ensanchaba ambas columnas más allá de la pantalla */
+        max-width: 100%;
+    }
+    .contact-link-email {
+        overflow-wrap: break-word;
     }
     .contact-methods {
         align-items: center;
