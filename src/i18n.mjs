@@ -96,6 +96,11 @@ export const translations = {
         meta_title: "Patricio Hernández Vergara · Desarrollador full stack",
         meta_description: "Portafolio de Patricio Hernández Vergara, desarrollador full stack de Viña del Mar, Chile. Back-end con PHP y Python, automatización de procesos, web scraping y proyectos de IA con RAG.",
         og_description: "Back-end con PHP y Python, automatización de procesos, web scraping y proyectos de IA con RAG.",
+        nf_meta_title: "Página no encontrada · Patricio Hernández Vergara",
+        nf_title: "Página no encontrada",
+        nf_text: "La página que buscas no existe o cambió de dirección.",
+        nf_home: "Volver al inicio",
+        nf_projects: "Ver proyectos",
     },
     en: {
         name: "Patricio",
@@ -193,5 +198,10 @@ export const translations = {
         meta_title: "Patricio Hernández Vergara · Full-stack developer",
         meta_description: "Portfolio of Patricio Hernández Vergara, full-stack developer from Viña del Mar, Chile. PHP and Python back-end, process automation, web scraping and AI projects with RAG.",
         og_description: "PHP and Python back-end, process automation, web scraping and AI projects with RAG.",
+        nf_meta_title: "Page not found · Patricio Hernández Vergara",
+        nf_title: "Page not found",
+        nf_text: "The page you're looking for doesn't exist or has moved.",
+        nf_home: "Back to home",
+        nf_projects: "See projects",
     },
 };

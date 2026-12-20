@@ -13,13 +13,15 @@ Personal portfolio of Patricio Hernández Vergara, a full-stack developer from V
 - Responsive layout with a mobile menu and collapsible text on small screens.
 - Downloadable CV in each language.
 - SEO metadata: Open Graph, Twitter card, JSON-LD `Person`, `robots.txt` and `sitemap.xml` with language alternates.
+- Custom 404 page (served with a 404 status by Vercel).
 
 ## Project structure
 
 ```
 src/index.html    Page template ({{key}} placeholders)
+src/404.html      404 page template (Spanish and English)
 src/i18n.mjs      Spanish and English texts
-tools/build.mjs   Generates dist/ (index.html, en/index.html) and copies the public files
+tools/build.mjs   Generates dist/ (index.html, en/index.html, 404.html) and copies the public files
 tools/serve.mjs   Local server that behaves like Vercel (404 status for unknown paths)
 styles/main.css   Styles and theme variables
 scripts/main.js   Theme, language link, mobile menu, copy-email button and canvas animation

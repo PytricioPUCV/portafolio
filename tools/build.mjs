@@ -1,6 +1,7 @@
-// Genera el sitio estático en dist/ a partir de src/index.html y src/i18n.mjs:
+// Genera el sitio estático en dist/ a partir de src/index.html, src/404.html y src/i18n.mjs:
 //   dist/index.html     español (idioma por defecto)
 //   dist/en/index.html  inglés
+//   dist/404.html       página de error bilingüe (Vercel la sirve con estado 404)
 // Sin dependencias: node tools/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -97,5 +98,6 @@ for (const [lang, page] of Object.entries(PAGES)) {
     write(path.join(page.path, 'index.html'), html);
 }
 
+write('404.html', render(fs.readFileSync(path.join(root, 'src', '404.html'), 'utf8'), 'es', {}, 'src/404.html'));
 
-console.log('dist/ generado: index.html, en/index.html');
+console.log('dist/ generado: index.html, en/index.html, 404.html');
