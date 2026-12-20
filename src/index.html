@@ -1,22 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{page_lang}}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patricio Hernández Vergara · Full-stack developer</title>
-    <meta name="description"
-        content="Portfolio of Patricio Hernández Vergara, full-stack developer from Viña del Mar, Chile. PHP and Python back-end, process automation, web scraping and AI projects with RAG.">
-    <link rel="canonical" href="https://patricio-hernandez.vercel.app">
+    <title>{{meta_title}}</title>
+    <meta name="description" content="{{attr:meta_description}}">
+{{page_seo_links}}
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://patricio-hernandez.vercel.app">
+    <meta property="og:url" content="{{page_url}}">
     <meta property="og:site_name" content="Patricio Hernández Vergara">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:locale:alternate" content="es_CL">
-    <meta property="og:locale:alternate" content="fr_FR">
-    <meta property="og:title" content="Patricio Hernández Vergara · Full-stack developer">
-    <meta property="og:description"
-        content="PHP and Python back-end, process automation, web scraping and AI projects with RAG.">
+    <meta property="og:locale" content="{{page_og_locale}}">
+    <meta property="og:locale:alternate" content="{{page_og_locale_alt}}">
+    <meta property="og:title" content="{{attr:meta_title}}">
+    <meta property="og:description" content="{{attr:og_description}}">
     <meta property="og:image" content="https://patricio-hernandez.vercel.app/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -25,21 +22,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://patricio-hernandez.vercel.app/assets/og-image.png">
     <meta name="twitter:image:alt" content="Patricio Hernández Vergara · Full Stack Developer">
-    <meta name="twitter:title" content="Patricio Hernández Vergara · Full-stack developer">
-    <meta name="twitter:description"
-        content="PHP and Python back-end, process automation, web scraping and AI projects with RAG.">
+    <meta name="twitter:title" content="{{attr:meta_title}}">
+    <meta name="twitter:description" content="{{attr:og_description}}">
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Patricio Hernández Vergara",
-        "jobTitle": "Full-stack developer",
-        "url": "https://patricio-hernandez.vercel.app",
-        "sameAs": [
-            "https://github.com/PytricioPUCV",
-            "https://www.linkedin.com/in/patricio-elias-hernandez"
-        ]
-    }
+{{page_json_ld}}
     </script>
     <meta name="theme-color" content="#040404" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f7f9fe" media="(prefers-color-scheme: light)">
@@ -57,15 +43,16 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print"
         onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
 </head>
 
-<body>
+<body data-show-more="{{attr:show_more}}" data-show-less="{{attr:show_less}}"
+    data-projects-show-more="{{attr:projects_show_more}}" data-projects-show-less="{{attr:projects_show_less}}">
     <canvas id="star-bg"></canvas>
     <div class="container">
         <header class="header">
@@ -74,14 +61,15 @@
                 </div>
                 <div class="nav-right">
                     <ul id="nav-menu" class="nav-menu">
-                        <li><a href="#home" class="nav-link" data-i18n="nav_home">Home</a></li>
-                        <li><a href="#about" class="nav-link" data-i18n="nav_about">About me</a></li>
-                        <li><a href="#experience" class="nav-link" data-i18n="nav_experience">Experience</a></li>
-                        <li><a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a></li>
-                        <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+                        <li><a href="#home" class="nav-link">{{nav_home}}</a></li>
+                        <li><a href="#about" class="nav-link">{{nav_about}}</a></li>
+                        <li><a href="#experience" class="nav-link">{{nav_experience}}</a></li>
+                        <li><a href="#projects" class="nav-link">{{nav_projects}}</a></li>
+                        <li><a href="#contact" class="nav-link">{{nav_contact}}</a></li>
                     </ul>
                     <div class="nav-theme">
-                        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Change theme">
+                        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="{{attr:theme_toggle}}"
+                            aria-label="{{attr:theme_toggle}}">
                             <span id="theme-icon">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -91,13 +79,14 @@
                         </button>
                     </div>
                     <div class="nav-lang">
-                        <button id="lang-flag-btn" class="lang-flag-btn" title="Change language">
-                            <img id="lang-flag-img" class="lang-flag-img" width="24" height="16" src="https://flagcdn.com/w40/us.png"
-                                alt="Language">
-                        </button>
+                        <!-- Enlace a la otra versión; main.js le agrega la sección visible al hacer clic -->
+                        <a id="lang-switch" class="lang-flag-btn" href="{{page_alt_path}}" hreflang="{{page_alt_lang}}"
+                            title="{{attr:lang_toggle}}" aria-label="{{attr:lang_toggle}}">
+                            <img class="lang-flag-img" width="24" height="16" src="{{page_flag}}" alt="">
+                        </a>
                     </div>
                     <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-menu"
-                        aria-expanded="false" aria-label="Menu">
+                        aria-expanded="false" aria-label="{{attr:menu_label}}">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -109,18 +98,17 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <h1 class="hero-title">
-                        <span class="greeting" data-i18n="greeting">Hello, I'm</span>
+                        <span class="greeting">{{greeting}}</span>
                         <span class="name">Patricio<span class="visually-hidden"> Hernández Vergara</span></span>
-                        <span class="title" data-i18n="title">Full-stack developer</span>
+                        <span class="title">{{title}}</span>
                     </h1>
-                    <p class="hero-description" data-i18n="hero_desc">Web development, PHP and Python back-end, and process automation.</p>
+                    <p class="hero-description">{{hero_desc}}</p>
                     <div class="hero-buttons">
-                        <a class="btn btn-primary cv-link" href="assets/cv/CV-Patricio-Hernandez-Vergara-EN.pdf" target="_blank"
-                            rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i> <span
-                                data-i18n="btn_cv_view">View CV</span></a>
-                        <a class="btn btn-secondary cv-link" href="assets/cv/CV-Patricio-Hernandez-Vergara-EN.pdf"
-                            download="Resume Patricio Hernández Vergara.pdf"><i class="fas fa-download"
-                                aria-hidden="true"></i> <span data-i18n="btn_cv_download">Download CV</span></a>
+                        <a class="btn btn-primary cv-link" href="{{cv_file}}" target="_blank"
+                            rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i> <span>{{btn_cv_view}}</span></a>
+                        <a class="btn btn-secondary cv-link" href="{{cv_file}}"
+                            download="{{attr:cv_download_name}}"><i class="fas fa-download"
+                                aria-hidden="true"></i> <span>{{btn_cv_download}}</span></a>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -149,12 +137,12 @@
 
         <section id="about" class="about">
             <div class="section-container">
-                <h2 class="section-title" data-i18n="about_title">About me</h2>
+                <h2 class="section-title">{{about_title}}</h2>
                 <div class="about-content">
                     <div class="about-text">
-                        <p data-i18n="about_text" data-i18n-html>I am a full-stack developer focused on back-end development, process automation and web scraping. At Global Reefers, a leading fruit export logistics company, I completed my internship and then worked as a junior full-stack developer, mainly with PHP, Python automation and web scraping. I also work with TypeScript, React and AI model integration.<br><br>I started teaching myself to code at 15, beginning with web development, which helped me build analytical and problem-solving skills early on.<br><br>I am currently in my final year of Computer Science at PUCV, with a focus on professional software development and putting technical knowledge into practice.</p>
+                        <p>{{about_text}}</p>
                         <div class="skills">
-                            <h3 data-i18n="skills_title">Skills</h3>
+                            <h3>{{skills_title}}</h3>
                             <div class="skill-tags">
                                 <span class="skill-tag">PHP</span>
                                 <span class="skill-tag">Python</span>
@@ -187,15 +175,15 @@
                     <div class="about-stats">
                         <div class="stat">
                             <div class="stat-number">6+</div>
-                            <div class="stat-label" data-i18n="stat_exp">Years coding</div>
+                            <div class="stat-label">{{stat_exp}}</div>
                         </div>
                         <div class="stat">
                             <div class="stat-number" data-count="projects">14</div>
-                            <div class="stat-label" data-i18n="stat_proj">Projects in this portfolio</div>
+                            <div class="stat-label">{{stat_proj}}</div>
                         </div>
                         <div class="stat">
                             <div class="stat-number">3</div>
-                            <div class="stat-label" data-i18n="stat_sat">Languages: Spanish (native), English (professional) and French (learning)</div>
+                            <div class="stat-label">{{stat_sat}}</div>
                         </div>
                     </div>
                 </div>
@@ -204,22 +192,22 @@
 
         <section id="experience" class="experience">
             <div class="section-container">
-                <h2 class="section-title" data-i18n="exp_title">Experience</h2>
+                <h2 class="section-title">{{exp_title}}</h2>
                 <div class="timeline">
                     <article class="timeline-item">
                         <div class="timeline-dot"></div>
                         <div class="timeline-card">
                             <div class="timeline-header">
                                 <div>
-                                    <h3 class="timeline-role" data-i18n="exp1_role">Junior Full Stack Developer</h3>
-                                    <p class="timeline-org">Global Reefers · <span data-i18n="exp_location_vina">Viña del Mar</span></p>
+                                    <h3 class="timeline-role">{{exp1_role}}</h3>
+                                    <p class="timeline-org">Global Reefers · <span>{{exp_location_vina}}</span></p>
                                 </div>
-                                <span class="timeline-date" data-i18n="exp1_date">Feb 2026 – Mar 2026</span>
+                                <span class="timeline-date">{{exp1_date}}</span>
                             </div>
                             <ul class="timeline-points">
-                                <li data-i18n="exp1_p1">Built and maintained corporate platforms with PHP, JavaScript and SQL, supporting IT projects.</li>
-                                <li data-i18n="exp1_p2">Developed Python automation tools that consolidated data used to cross-check figures and support business decisions, saving significant time.</li>
-                                <li data-i18n="exp1_p3">Implemented new features and supported deployments to keep operations running.</li>
+                                <li>{{exp1_p1}}</li>
+                                <li>{{exp1_p2}}</li>
+                                <li>{{exp1_p3}}</li>
                             </ul>
                             <div class="project-tech">
                                 <span class="tech-tag">PHP</span>
@@ -235,15 +223,15 @@
                         <div class="timeline-card">
                             <div class="timeline-header">
                                 <div>
-                                    <h3 class="timeline-role" data-i18n="exp2_role">Computer Science Intern</h3>
-                                    <p class="timeline-org">Global Reefers · <span data-i18n="exp_location_vina">Viña del Mar</span></p>
+                                    <h3 class="timeline-role">{{exp2_role}}</h3>
+                                    <p class="timeline-org">Global Reefers · <span>{{exp_location_vina}}</span></p>
                                 </div>
-                                <span class="timeline-date" data-i18n="exp2_date">Dec 2025 – Feb 2026</span>
+                                <span class="timeline-date">{{exp2_date}}</span>
                             </div>
                             <ul class="timeline-points">
-                                <li data-i18n="exp2_p1">Built a Python scraper that retrieved complete export records (fruit type, tons, boxes, kg and more) from a source that capped how much data each query returned: it ran three queries and merged them by validated key fields, so the database held full records.</li>
-                                <li data-i18n="exp2_p2">Developed PHP modules, including database design and endpoints, for real-time shipment tracking and public share links. Vessel positions were estimated from ship connections to mobile antennas near the coast, and clients could share a live shipment view with their own customers in countries such as China, Japan, India and the United States.</li>
-                                <li data-i18n="exp2_p3">Wrote technical documentation for procedures and developments.</li>
+                                <li>{{exp2_p1}}</li>
+                                <li>{{exp2_p2}}</li>
+                                <li>{{exp2_p3}}</li>
                             </ul>
                             <div class="project-tech">
                                 <span class="tech-tag">Python</span>
@@ -260,20 +248,20 @@
                         <div class="timeline-card">
                             <div class="timeline-header">
                                 <div>
-                                    <h3 class="timeline-role" data-i18n="exp3_role">Computer Science (Ingeniería en Informática)</h3>
+                                    <h3 class="timeline-role">{{exp3_role}}</h3>
                                     <p class="timeline-org">Pontificia Universidad Católica de Valparaíso</p>
                                 </div>
-                                <span class="timeline-date" data-i18n="exp3_date">Mar 2023 – Dec 2026</span>
+                                <span class="timeline-date">{{exp3_date}}</span>
                             </div>
                             <ul class="timeline-points">
-                                <li data-i18n="exp3_p1">Final year of the degree. Capstone project: Studify, an adaptive micro-learning platform powered by generative AI and RAG.</li>
+                                <li>{{exp3_p1}}</li>
                             </ul>
                         </div>
                     </article>
                 </div>
 
                 <div class="certifications">
-                    <h3 data-i18n="cert_title">Certifications</h3>
+                    <h3>{{cert_title}}</h3>
                     <ul class="cert-list">
                         <li><i class="fas fa-certificate"></i> Introducción a la Ciencia de Datos</li>
                         <li><i class="fas fa-certificate"></i> CCNA: Introduction to Networks</li>
@@ -286,13 +274,13 @@
 
         <section id="projects" class="projects">
             <div class="section-container">
-                <h2 class="section-title" data-i18n="projects_title">Projects</h2>
+                <h2 class="section-title">{{projects_title}}</h2>
                 <div class="projects-grid">
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project14.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Studify"></div>
+                        <div class="project-image"><img src="/assets/projects/project14.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project14_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project14_title">Studify</h3>
-                            <p class="project-description" data-i18n="project14_desc">Capstone project. Micro-learning platform that uses AI to generate personalized educational content based on each student's VARK learning profile. It uses structured RAG with deterministic SQL retrieval, traceable down to the source page, and validates LLM output with Pydantic to detect hallucinated citations. Developed with Vicente Cisternas.</p>
+                            <h3 class="project-title">{{project14_title}}</h3>
+                            <p class="project-description">{{project14_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Python</span>
@@ -304,18 +292,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/VicenteCLeon/Studify" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project02.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of MARC-IA"></div>
+                        <div class="project-image"><img src="/assets/projects/project02.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project2_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project2_title">MARC-IA</h3>
-                            <p class="project-description" data-i18n="project2_desc">RAG-based virtual assistant that provides institutional guidance to students at the Pontificia Universidad Católica de Valparaíso.</p>
+                            <h3 class="project-title">{{project2_title}}</h3>
+                            <p class="project-description">{{project2_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">React</span>
@@ -327,18 +314,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/MARC-IA-Project" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project07.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Racing Web"></div>
+                        <div class="project-image"><img src="/assets/projects/project07.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project7_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project7_title">Racing Web</h3>
-                            <p class="project-description" data-i18n="project7_desc">E-commerce platform inspired by car culture, built with Ionic and Angular on the front end and Node.js with PostgreSQL on the back end, using a secure, containerized architecture. Team project.</p>
+                            <h3 class="project-title">{{project7_title}}</h3>
+                            <p class="project-description">{{project7_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Ionic</span>
@@ -349,21 +335,19 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/Racing_Web_Ionic" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                     <a href="https://racing-web-ionic.vercel.app/home" target="_blank"
-                                        class="project-link"><i class="fas fa-globe"></i> <span
-                                            data-i18n="project_demo">Live demo</span></a>
+                                        class="project-link"><i class="fas fa-globe"></i> <span>{{project_demo}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project11.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Decants del Puerto"></div>
+                        <div class="project-image"><img src="/assets/projects/project11.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project11_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project11_title">Decants del Puerto</h3>
-                            <p class="project-description" data-i18n="project11_desc">Online store for designer and Arabian perfume decants. Searchable catalog, persistent cart and orders sent via WhatsApp, built with React, TypeScript and Tailwind CSS.</p>
+                            <h3 class="project-title">{{project11_title}}</h3>
+                            <p class="project-description">{{project11_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">React</span>
@@ -373,18 +357,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://perfume-decants.vercel.app" target="_blank"
-                                        class="project-link"><i class="fas fa-globe"></i> <span
-                                            data-i18n="project_demo">Live demo</span></a>
+                                        class="project-link"><i class="fas fa-globe"></i> <span>{{project_demo}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project10.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of ACC Server Admin Panel"></div>
+                        <div class="project-image"><img src="/assets/projects/project10.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project10_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project10_title">ACC Server Admin Panel</h3>
-                            <p class="project-description" data-i18n="project10_desc">Web administration panel and automatic track rotator for the Assetto Corsa Competizione dedicated server. Configures sessions, weather and entry lists through forms, shows real-time telemetry and ships as a ready-to-use executable.</p>
+                            <h3 class="project-title">{{project10_title}}</h3>
+                            <p class="project-description">{{project10_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Python</span>
@@ -394,21 +377,19 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/ACC-Dedicated-Server-AdminPanel" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                     <a href="https://acc-server-panel.github.io/" target="_blank"
-                                        class="project-link"><i class="fas fa-globe"></i> <span
-                                            data-i18n="project_demo">Live demo</span></a>
+                                        class="project-link"><i class="fas fa-globe"></i> <span>{{project_demo}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project12.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Hoy Qué Cocino"></div>
+                        <div class="project-image"><img src="/assets/projects/project12.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project12_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project12_title">Hoy Qué Cocino</h3>
-                            <p class="project-description" data-i18n="project12_desc">Mobile-first meal prep web app based on the plate method. Suggests food combinations according to the user's diet and restrictions, backed by a FastAPI REST API, a PostgreSQL database and automated tests.</p>
+                            <h3 class="project-title">{{project12_title}}</h3>
+                            <p class="project-description">{{project12_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Next.js</span>
@@ -417,22 +398,21 @@
                                     <span class="tech-tag">PostgreSQL</span>
                                 </div>
                                 <div class="project-links">
-                                    <span class="project-link project-private"><i class="fas fa-lock"></i> <span
-                                            data-i18n="project_private">Private repository</span></span>
+                                    <span class="project-link project-private"><i class="fas fa-lock"></i> <span>{{project_private}}</span></span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <h3 class="projects-subtitle" data-i18n="projects_more">More projects</h3>
+                <h3 class="projects-subtitle">{{projects_more}}</h3>
                 <div class="projects-grid projects-grid--compact">
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project06.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Intervee"></div>
+                        <div class="project-image"><img src="/assets/projects/project06.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project6_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project6_title">Intervee</h3>
-                            <p class="project-description" data-i18n="project6_desc">Interview simulation platform with an interactive 3D environment. Developed with Next.js and Three.js, it lets users explore a virtual city and take part in interviews evaluated by artificial intelligence. Team project.</p>
-                            <p class="project-role" data-i18n="project6_role">My role: design, planning, documentation and technical definition, with some development.</p>
+                            <h3 class="project-title">{{project6_title}}</h3>
+                            <p class="project-description">{{project6_desc}}</p>
+                            <p class="project-role">{{project6_role}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Next.js</span>
@@ -441,17 +421,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/Mx4-2V/intervee" target="_blank" class="project-link"><i
-                                            class="fab fa-github"></i> <span data-i18n="project_code">Code</span></a>
+                                            class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project01.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of PUCV University Planner"></div>
+                        <div class="project-image"><img src="/assets/projects/project01.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project1_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project1_title">PUCV University Planner</h3>
-                            <p class="project-description" data-i18n="project1_desc">Web application for managing academic schedules and evaluations at PUCV, with cloud sync through Firebase Firestore and a responsive interface that works on any device.</p>
+                            <h3 class="project-title">{{project1_title}}</h3>
+                            <p class="project-description">{{project1_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">HTML5</span>
@@ -460,21 +440,19 @@
                                     <span class="tech-tag">Firebase</span>
                                 </div>
                                 <div class="project-links">
-                                    <span class="project-link project-private"><i class="fas fa-lock"></i> <span
-                                            data-i18n="project_private">Private repository</span></span>
+                                    <span class="project-link project-private"><i class="fas fa-lock"></i> <span>{{project_private}}</span></span>
                                     <a href="https://university-planner-one.vercel.app/" target="_blank"
-                                        class="project-link"><i class="fas fa-globe"></i> <span
-                                            data-i18n="project_demo">Live demo</span></a>
+                                        class="project-link"><i class="fas fa-globe"></i> <span>{{project_demo}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project05.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Pixel Pointers"></div>
+                        <div class="project-image"><img src="/assets/projects/project05.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project5_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project5_title">Pixel Pointers</h3>
-                            <p class="project-description" data-i18n="project5_desc">Top-down 2D educational game built with Godot Engine and GDScript. It teaches technical concepts through quests, puzzles and boss fights that serve as assessments. University team project.</p>
+                            <h3 class="project-title">{{project5_title}}</h3>
+                            <p class="project-description">{{project5_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Godot</span>
@@ -483,18 +461,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/ItsRigozzi/Pixel-Pointers" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project03.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Real Estate Management"></div>
+                        <div class="project-image"><img src="/assets/projects/project03.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project3_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project3_title">Real Estate Management</h3>
-                            <p class="project-description" data-i18n="project3_desc">Apartment sales management system that models the relationship between demand and price changes, simulating real estate market conditions. University team project.</p>
+                            <h3 class="project-title">{{project3_title}}</h3>
+                            <p class="project-description">{{project3_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Java</span>
@@ -503,18 +480,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/inmobiliariaJava" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project08.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of Pirate Adventures"></div>
+                        <div class="project-image"><img src="/assets/projects/project08.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project8_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project8_title">Pirate Adventures</h3>
-                            <p class="project-description" data-i18n="project8_desc">2D adventure game built in Java with the LibGDX framework. The player controls a character who must collect items while avoiding obstacles and penalties.</p>
+                            <h3 class="project-title">{{project8_title}}</h3>
+                            <p class="project-description">{{project8_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Java</span>
@@ -523,18 +499,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/PirateAdventures" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project04.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of FarmaSalud"></div>
+                        <div class="project-image"><img src="/assets/projects/project04.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project4_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project4_title">FarmaSalud</h3>
-                            <p class="project-description" data-i18n="project4_desc">Command-line pharmacy management system written in C. Handles customers, suppliers, branches and products, with purchasing modules and sales report generation.</p>
+                            <h3 class="project-title">{{project4_title}}</h3>
+                            <p class="project-description">{{project4_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">C</span>
@@ -542,18 +517,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/FarmaSalud" target="_blank"
-                                        class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project09.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of HTML to PDF Converter"></div>
+                        <div class="project-image"><img src="/assets/projects/project09.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project9_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project9_title">HTML to PDF Converter</h3>
-                            <p class="project-description" data-i18n="project9_desc">Python desktop application with a graphical interface that converts local HTML files to PDF. It uses Playwright to preserve CSS styles and images, and offers page size and orientation options.</p>
+                            <h3 class="project-title">{{project9_title}}</h3>
+                            <p class="project-description">{{project9_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">Python</span>
@@ -562,18 +536,17 @@
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/PytricioPUCV/PUCV-Practice/blob/main/Workspace/Python/html_a_pdf.py"
-                                        target="_blank" class="project-link"><i class="fab fa-github"></i> <span
-                                            data-i18n="project_code">Code</span></a>
+                                        target="_blank" class="project-link"><i class="fab fa-github"></i> <span>{{project_code}}</span></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <div class="project-image"><img src="assets/projects/project13.webp" width="800" height="547" loading="lazy" decoding="async" alt="Screenshot of FitPlanner"></div>
+                        <div class="project-image"><img src="/assets/projects/project13.webp" width="800" height="547" loading="lazy" decoding="async" alt="{{attr:project_screenshot}} {{attr:project13_title}}"></div>
                         <div class="project-content">
-                            <h3 class="project-title" data-i18n="project13_title">FitPlanner</h3>
-                            <p class="project-description" data-i18n="project13_desc">Personal training and nutrition planner. Includes a weekly routine, set logging with a rest timer, a meal plan with calorie counts, and weight and strength progress charts, all stored on the device.</p>
+                            <h3 class="project-title">{{project13_title}}</h3>
+                            <p class="project-description">{{project13_desc}}</p>
                             <div class="project-footer">
                                 <div class="project-tech">
                                     <span class="tech-tag">HTML5</span>
@@ -582,8 +555,7 @@
                                     <span class="tech-tag">SVG</span>
                                 </div>
                                 <div class="project-links">
-                                    <span class="project-link project-private"><i class="fas fa-user"></i> <span
-                                            data-i18n="project_personal">Personal project</span></span>
+                                    <span class="project-link project-private"><i class="fas fa-user"></i> <span>{{project_personal}}</span></span>
                                 </div>
                             </div>
                         </div>
@@ -594,21 +566,20 @@
 
         <section id="contact" class="contact">
             <div class="section-container">
-                <h2 class="section-title" data-i18n="contact_title">Contact me</h2>
+                <h2 class="section-title">{{contact_title}}</h2>
                 <div class="contact-content">
                     <div class="contact-text">
-                        <p data-i18n="contact_text1">Have a project or a role in mind? I'd love to hear about it. I'm always open to new job opportunities and collaborations.</p>
-                        <p data-i18n="contact_text2" data-i18n-html>Reach out on social media or email me directly at <a href='mailto:patricio.elias.hernandez.vergara@gmail.com' class='contact-link-email'>patricio.elias.hernandez.vergara@gmail.com</a></p>
-                        <p data-i18n="contact_text3">— Patricio</p>
+                        <p>{{contact_text1}}</p>
+                        <p>{{contact_text2}}</p>
+                        <p>{{contact_text3}}</p>
                     </div>
                     <div class="contact-methods">
                         <div class="contact-method">
-                            <span class="contact-link" data-i18n="location">Viña del Mar, Chile</span>
+                            <span class="contact-link">{{location}}</span>
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="contact-method">
-                            <span><a href="mailto:patricio.elias.hernandez.vergara@gmail.com" class="contact-link-email"
-                                    data-i18n="contact_email">patricio.elias.hernandez.vergara@gmail.com</a></span>
+                            <span><a href="mailto:patricio.elias.hernandez.vergara@gmail.com" class="contact-link-email">{{contact_email}}</a></span>
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="contact-method">
@@ -637,7 +608,7 @@
                             class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                     </div>
                     <div class="footer-text">
-                        <p><span data-i18n="footer_dev">Developed by</span> <a href="https://github.com/PytricioPUCV" target="_blank"
+                        <p><span>{{footer_dev}}</span> <a href="https://github.com/PytricioPUCV" target="_blank"
                                 class="contact-link">PytricioPUCV</a></p>
                     </div>
                 </div>
@@ -645,7 +616,7 @@
         </section>
         <div class="contact-gradient-bottom"></div>
     </div>
-    <script src="scripts/main.js"></script>
+    <script src="/scripts/main.js"></script>
 </body>
 
 </html>

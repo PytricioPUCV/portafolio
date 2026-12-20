@@ -1,0 +1,13 @@
+{
+  "name": "patricio-portfolio",
+  "private": true,
+  "description": "Portafolio de Patricio Hernández Vergara (sitio estático, sin dependencias)",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "dev": "node tools/build.mjs && node tools/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

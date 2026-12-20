@@ -6,32 +6,36 @@ Personal portfolio of Patricio Hernández Vergara, a full-stack developer from V
 
 ## Features
 
-- Single-page site built with plain **HTML, CSS and JavaScript**: no frameworks, no build step.
-- **Three languages** (English, Spanish, French). The choice is remembered, and the browser language is used on the first visit.
+- Single-page site built with plain **HTML, CSS and JavaScript**: no frameworks and no dependencies.
+- **Two languages, one URL each**: Spanish at `/` and English at `/en/`. A small build step (`tools/build.mjs`) generates both pages from one template and one set of texts, so each URL ships its content already translated (no client-side translation), with its own `lang`, title, description, canonical and `hreflang` links.
 - **Dark and light themes** driven by CSS custom properties, applied before first paint to avoid flashing.
 - Animated star-field background on `<canvas>` that respects `prefers-reduced-motion`.
 - Responsive layout with a mobile menu and collapsible text on small screens.
 - Downloadable CV in each language.
-- SEO metadata: Open Graph, Twitter card, JSON-LD, `robots.txt` and `sitemap.xml`.
+- SEO metadata: Open Graph, Twitter card, JSON-LD `Person`, `robots.txt` and `sitemap.xml` with language alternates.
 
 ## Project structure
 
 ```
-index.html        Page markup (English content preloaded for crawlers and no-JS)
+src/index.html    Page template ({{key}} placeholders)
+src/i18n.mjs      Spanish and English texts
+tools/build.mjs   Generates dist/ (index.html, en/index.html) and copies the public files
+tools/serve.mjs   Local server that behaves like Vercel (404 status for unknown paths)
 styles/main.css   Styles and theme variables
-scripts/main.js   Translations, theme, language, mobile menu and canvas animation
+scripts/main.js   Theme, language link, mobile menu and canvas animation
 assets/           Images, CVs and Open Graph image
+vercel.json       Build command and output directory for Vercel
 ```
 
 ## Run locally
 
-Any static file server works. For example:
+Requires Node.js 18 or newer (no packages to install):
 
 ```bash
-python -m http.server 8000
+npm run dev      # build into dist/ and serve it at http://localhost:8000
 ```
 
-Then open http://localhost:8000.
+`npm run build` only generates `dist/`.
 
 ## Contact
 
