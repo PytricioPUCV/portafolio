@@ -1005,6 +1005,45 @@ p {
     margin-right: 0.4rem;
 }
 
+/* Logro destacado (hackathon): ocupa toda la fila, antes de los certificados */
+.cert-list .cert-award {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    border-radius: 15px;
+    padding: 1rem 1.25rem;
+    border-color: var(--accent);
+}
+
+.cert-award > i {
+    font-size: 1.4rem;
+    margin: 0.15rem 0 0;
+    color: #f5b301;
+}
+
+.cert-award-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.cert-award-detail {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.cert-award-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+}
+
+.cert-award-links i {
+    margin-right: 0.3rem;
+}
+
 @media (max-width: 768px) {
     .timeline {
         padding-left: 1.25rem;

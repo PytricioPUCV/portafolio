@@ -23,7 +23,7 @@ tools/build.mjs   Generates dist/ (index.html, en/index.html) and copies the pub
 tools/serve.mjs   Local server that behaves like Vercel (404 status for unknown paths)
 styles/main.css   Styles and theme variables
 scripts/main.js   Theme, language link, mobile menu and canvas animation
-assets/           Images, CVs and Open Graph image
+assets/           Images, CVs, certificates and Open Graph image
 vercel.json       Build command and output directory for Vercel
 ```
 
