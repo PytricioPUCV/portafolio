@@ -85,8 +85,11 @@ body {
     background-position: top left, bottom center;
 }
 
-html {
-    scroll-behavior: smooth;
+/* Scroll suave solo si el usuario no pidió menos movimiento */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 /* Texto disponible para buscadores y lectores de pantalla, sin ocupar espacio visual */
@@ -1627,5 +1630,21 @@ section[id] {
     .code-line {
         animation: none;
         opacity: 1;
+    }
+}
+
+
+/* prefers-reduced-motion: ninguna animación ni transición en todo el sitio (el canvas se detiene en main.js).
+   Las animaciones con "forwards" saltan directo a su estado final, así el contenido aparece de inmediato */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
     }
 }

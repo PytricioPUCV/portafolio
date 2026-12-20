@@ -9,7 +9,7 @@ Personal portfolio of Patricio Hernández Vergara, a full-stack developer from V
 - Single-page site built with plain **HTML, CSS and JavaScript**: no frameworks and no dependencies.
 - **Two languages, one URL each**: Spanish at `/` and English at `/en/`. A small build step (`tools/build.mjs`) generates both pages from one template and one set of texts, so each URL ships its content already translated (no client-side translation), with its own `lang`, title, description, canonical and `hreflang` links.
 - **Dark and light themes** driven by CSS custom properties, applied before first paint to avoid flashing.
-- Animated star-field background on `<canvas>` that respects `prefers-reduced-motion`.
+- Animated star-field background on `<canvas>` that respects `prefers-reduced-motion` and pauses when the tab is hidden.
 - Responsive layout with a mobile menu and collapsible text on small screens.
 - Downloadable CV in each language.
 - SEO metadata: Open Graph, Twitter card, JSON-LD `Person`, `robots.txt` and `sitemap.xml` with language alternates.

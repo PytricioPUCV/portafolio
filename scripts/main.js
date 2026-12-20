@@ -1,7 +1,9 @@
 (function () {
     const canvas = document.getElementById('star-bg');
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionQuery.matches;
     // Celulares y equipos modestos: menos estrellas, sin sombras y a 30 fps
     const lowPower = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4;
     let width = 0;
@@ -10,6 +12,8 @@
     let comets = [];
     let shootingStars = [];
     let isPageVisible = !document.hidden;
+    let running = false;
+    let rafId = 0;
     let cometTimer;
     let shootingTimer;
     let frame = 0;
@@ -234,7 +238,7 @@
     let skipFrame = false;
 
     function anim() {
-        requestAnimationFrame(anim);
+        rafId = requestAnimationFrame(anim);
         if (lowPower) {
             skipFrame = !skipFrame;
             if (skipFrame) return;
@@ -276,37 +280,67 @@
         scheduleShootingStars(2500);
     }
 
+    // Cielo quieto: se usa con prefers-reduced-motion y como primer cuadro antes de animar
+    function drawStatic() {
+        ctx.clearRect(0, 0, width, height);
+        drawStars();
+    }
+
+    // El ciclo de requestAnimationFrame solo corre con la pestaña visible y sin prefers-reduced-motion.
+    // El canvas es fijo y ocupa la ventana, así que nunca queda fuera de pantalla.
+    function start() {
+        if (running || reducedMotion || document.hidden) return;
+        running = true;
+        isPageVisible = true;
+        comets = [];
+        shootingStars = [];
+        rafId = requestAnimationFrame(anim);
+        startEffects();
+    }
+
+    function stop() {
+        running = false;
+        cancelAnimationFrame(rafId);
+        clearTimeout(cometTimer);
+        clearTimeout(shootingTimer);
+        comets = [];
+        shootingStars = [];
+    }
+
     function handleVisibilityChange() {
         isPageVisible = !document.hidden;
-        if (isPageVisible) {
-            comets = [];
-            shootingStars = [];
-            startEffects();
-        } else {
-            clearTimeout(cometTimer);
-            clearTimeout(shootingTimer);
-        }
+        if (isPageVisible) start();
+        else stop();
     }
 
-    window.addEventListener('resize', r_canvas);
+    window.addEventListener('resize', () => {
+        r_canvas();
+        if (!running) drawStatic();
+    });
     r_canvas();
+    drawStatic();
 
-    if (reducedMotion) {
-        // Sin animación: solo el cielo estático, redibujado al cambiar de tema
-        const drawStatic = () => { ctx.clearRect(0, 0, width, height); drawStars(); };
-        drawStatic();
-        window.addEventListener('resize', drawStatic);
-        // Se observa data-theme en vez del clic: el botón reemplaza el icono al cambiar de tema y deja
-        // a e.target desconectado del botón, así que closest() ya no lo encontraba
-        new MutationObserver(drawStatic)
-            .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-        return;
-    }
+    // Sin animación el cielo se redibuja al cambiar de tema. Se observa data-theme en vez del clic: el botón
+    // reemplaza el icono al cambiar de tema y deja a e.target desconectado del botón
+    new MutationObserver(() => { if (!running) drawStatic(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    motionQuery.addEventListener('change', e => {
+        reducedMotion = e.matches;
+        if (reducedMotion) {
+            stop();
+            drawStatic();
+        } else {
+            start();
+        }
+    });
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    anim();
-    startEffects();
+    // La animación parte cuando el navegador queda libre, para no competir con la carga del texto principal
+    const whenIdle = window.requestIdleCallback || (cb => setTimeout(cb, 300));
+    whenIdle(start, { timeout: 1500 });
 })();
+
 
 function initTheme() {
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
