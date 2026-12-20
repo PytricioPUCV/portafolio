@@ -1166,9 +1166,33 @@ p {
     margin: 4rem 0 1.5rem;
 }
 
+/* Flex en vez de grid para centrar la última fila incompleta, con cualquier cantidad de tarjetas.
+   Las columnas siguen la misma regla que el auto-fill anterior (mínimo 260px, separación 1.5rem):
+   N columnas caben desde N × 260px + (N − 1) × 1.5rem de ancho del grupo */
 .projects-grid--compact {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
+    container-type: inline-size;
+}
+
+.projects-grid--compact > .project-card {
+    --cols: 1;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * 1.5rem) / var(--cols));
+    min-width: 0;
+}
+
+@container (min-width: 544px) {
+    .projects-grid--compact > .project-card { --cols: 2; }
+}
+
+@container (min-width: 828px) {
+    .projects-grid--compact > .project-card { --cols: 3; }
+}
+
+@container (min-width: 1112px) {
+    .projects-grid--compact > .project-card { --cols: 4; }
 }
 
 .projects-grid--compact .project-image {
